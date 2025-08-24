@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Flow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Cash Flow</h1>
+    <div class="container">
+        <form id="transaction-form">
+            <input type="text" id="transaction-name" placeholder="Description" required>
+            <input type="number" id="transaction-amount" placeholder="Amount" required>
+            <div class="transaction-type-buttons">
+                <button type="button" id="type-expense" class="type-button active" data-type="expense">- Expense</button>
+                <button type="button" id="type-credit" class="type-button" data-type="credit">+ Credit</button>
+            </div>
+            <input type="text" id="transaction-category" placeholder="Category (e.g., Food, Salary)">
+            <button type="submit">Add Transaction</button>
+        </form>
+        <div class="summary">
+            <div>Total Credit: ₹<span id="total-credit">0.00</span></div>
+            <div>Total Expenses: ₹<span id="total-expenses">0.00</span></div>
+            <div>Net Balance: ₹<span id="net-balance">0.00</span></div>
+        </div>
+        <div class="transaction-list">
+            <h2>Transactions</h2>
+            <ul id="transactions"></ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

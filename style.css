@@ -1,0 +1,258 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f0f0; /* Light gray background */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #444; /* Darker gray for heading */
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 650px;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+    align-items: end;
+}
+
+input[type="text"],
+input[type="number"],
+.transaction-type-buttons, /* Apply styles to the container of buttons */
+select {
+    padding: 12px;
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: #888; /* Medium gray on focus */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(136, 136, 136, 0.2);
+}
+
+.transaction-type-buttons {
+    display: flex;
+    gap: 10px;
+    grid-column: span 2; /* Span full width in the grid */
+    border: none; /* Remove default input border */
+    padding: 0; /* Remove default input padding */
+}
+
+.transaction-type-buttons .type-button {
+    flex: 1; /* Distribute space equally */
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    color: #555;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.transaction-type-buttons .type-button:hover {
+    background-color: #e0e0e0;
+    border-color: #888;
+}
+
+.transaction-type-buttons .type-button.active {
+    background-color: #555;
+    color: white;
+    border-color: #555;
+}
+
+.transaction-type-buttons .type-button.active:hover {
+    background-color: #333;
+    border-color: #333;
+}
+
+button {
+    background-color: #555; /* Dark gray button */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    grid-column: span 2; /* Make button span full width */
+}
+
+button:hover {
+    background-color: #333; /* Even darker gray on hover */
+    transform: translateY(-2px);
+}
+
+.summary {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #e8e8e8; /* Slightly darker light gray for summary */
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.summary div {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #444;
+}
+
+.transaction-list {
+    margin-top: 20px;
+}
+
+.transaction-list h2 {
+    color: #444;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 8px;
+}
+
+.transaction-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.transaction-list li {
+    background-color: #fdfdfd; /* Almost white for list items */
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-list li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.transaction-list li .details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.transaction-list li .details span {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.transaction-list li .details small {
+    color: #666;
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
+.transaction-list li .amount {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-left: 20px;
+    min-width: 80px; /* Ensure consistent width for amounts */
+    text-align: right;
+}
+
+.transaction-list li.credit .amount {
+    color: #28a745; /* Green for credit (kept for clarity, can be changed to a shade of gray if strict grayscale is desired) */
+}
+
+.transaction-list li.expense .amount {
+    color: #dc3545; /* Red for expense (kept for clarity, can be changed to a shade of gray if strict grayscale is desired) */
+}
+
+.transaction-list li .actions {
+    display: flex;
+    gap: 5px;
+    margin-left: 15px;
+}
+
+.transaction-list li .actions button {
+    background: none;
+    border: none;
+    color: #666; /* Gray for action buttons */
+    cursor: pointer;
+    font-size: 0.9em;
+    padding: 5px 8px;
+    width: auto;
+    transition: color 0.2s ease;
+    grid-column: auto; /* Override form button grid-column */
+}
+
+.transaction-list li .actions button:hover {
+    color: #333; /* Darker gray on hover */
+    text-decoration: underline;
+    transform: none; /* Override form button transform */
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+    button {
+        grid-column: span 1;
+    }
+    .transaction-type-buttons {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .transaction-type-buttons .type-button {
+        width: 100%;
+    }
+    .summary {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .transaction-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .transaction-list li .amount {
+        margin-left: 0;
+        width: 100%;
+        text-align: left;
+    }
+    .transaction-list li .actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
